@@ -7,6 +7,7 @@ tap "steipete/tap"
 tap "swiftedmind/cli"
 
 brew "actionlint"
+brew "asc"
 brew "black"
 brew "chezmoi"
 brew "create-dmg"
