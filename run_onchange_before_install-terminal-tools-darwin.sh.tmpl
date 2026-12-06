@@ -44,6 +44,12 @@ install_brew_bundle() {
     return
   fi
 
+  # Homebrew refuses to load formulae from untrusted third-party taps, so trust the taps the Brewfile names.
+  local tap
+  while read -r tap; do
+    brew trust --tap "$tap" >/dev/null
+  done < <(sed -nE 's/^tap "([^"]+)".*/\1/p' "$brewfile")
+
   log "Installing missing Homebrew dependencies from Brewfile"
   brew bundle install --no-upgrade --file "$brewfile"
 }
