@@ -1,0 +1,5 @@
+{
+  "name": "dev",
+  "description": "Local development: keep push/StoreKit, universal links, widgets and Live Activities, and Watch connectivity",
+  "except": ["store", "web", "widgets", "connectivity", "messaging"]
+}

@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+# Loads the simslim watch login service, and reloads it whenever its plist changes.
+# plist hash: {{ include "private_Library/LaunchAgents/dev.simslim.watch.plist" | sha256sum }}
+
+set -euo pipefail
+
+if [[ "$(uname -s)" != "Darwin" ]]; then
+  exit 0
+fi
+
+label="dev.simslim.watch"
+domain="gui/$(id -u)"
+plist="$HOME/Library/LaunchAgents/$label.plist"
+
+# bootout returns before the job is gone, and bootstrap fails while it still exists.
+launchctl bootout "$domain/$label" 2>/dev/null || true
+for _ in {1..50}; do
+  launchctl print "$domain/$label" >/dev/null 2>&1 || break
+  sleep 0.1
+done
+
+printf '\n==> Loading simslim watch service\n'
+launchctl bootstrap "$domain" "$plist"

@@ -2,6 +2,7 @@
 #   brew bundle --file Brewfile
 
 tap "getsentry/xcodebuildmcp"
+tap "mobai-app/tap"
 tap "raskrebs/sonar"
 tap "steipete/tap"
 tap "swiftedmind/cli"
@@ -25,6 +26,7 @@ brew "go"
 brew "isort"
 brew "lazygit"
 brew "llvm"
+brew "mobai-app/tap/simslim"
 brew "mole"
 brew "neovim"
 brew "node"

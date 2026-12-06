@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Keeps every simulator slim using ~/.config/simslim/dev.json. Stop: launchctl bootout gui/$(id -u)/dev.simslim.watch -->
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>dev.simslim.watch</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>/bin/sh</string>
+        <string>-c</string>
+        <string>exec /opt/homebrew/bin/simslim watch --profile "$HOME/.config/simslim/dev.json"</string>
+    </array>
+    <key>EnvironmentVariables</key>
+    <dict>
+        <key>PATH</key>
+        <string>/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+    </dict>
+    <key>RunAtLoad</key>
+    <true/>
+    <key>KeepAlive</key>
+    <true/>
+    <key>ProcessType</key>
+    <string>Background</string>
+    <key>StandardOutPath</key>
+    <string>/tmp/simslim-watch.log</string>
+    <key>StandardErrorPath</key>
+    <string>/tmp/simslim-watch.log</string>
+</dict>
+</plist>
