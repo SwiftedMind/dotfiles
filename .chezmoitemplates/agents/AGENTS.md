@@ -62,3 +62,5 @@ The most recent Git release tag is the cutover point for compatibility. Anything
 ## Apple Build Tooling
 
 The configured Apple build server is MobileBuildMCP (`mobilebuildmcp`, MCP namespace `mcp__mobilebuildmcp__`). Use `.mobilebuildmcp/config.yaml` for project defaults and `MOBILEBUILDMCP_*` env vars. Treat older XcodeBuildMCP names in bundled plugin docs as outdated; discover the connected server's actual tools and schemas. MCP `env` and `testRunnerEnv` inputs are arrays of `{ "key": "NAME", "value": "value" }`, while project YAML uses mappings. `xcode_ide_call_tool.arguments` is a JSON-encoded string. Project build instructions remain authoritative.
+
+Simulators are slimmed with simslim: the `dev.simslim.watch` LaunchAgent applies `~/.config/simslim/dev.json` to every simulator and turns off most background services (Siri, Spotlight, iCloud, Photos, Contacts, Health, and more). When a system feature fails in a simulator, run `simslim doctor <udid> --requires <feature>` before suspecting the app, and turn services back on with `simslim enable <udid> <category>`.
