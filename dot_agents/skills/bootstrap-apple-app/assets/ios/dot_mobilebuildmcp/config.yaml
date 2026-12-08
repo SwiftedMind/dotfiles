@@ -1,0 +1,14 @@
+schemaVersion: 1
+enabledWorkflows:
+  - simulator
+  - simulator-management
+  - ui-automation
+  - project-discovery
+sessionDefaults:
+  projectPath: ./__APP_MODULE__.xcodeproj
+  scheme: __APP_NAME__ Visual Inspection
+  configuration: VisualInspection
+  bundleId: __APP_BUNDLE_ID__.visual-inspection
+  simulatorPlatform: iOS Simulator
+# Select an available simulator with session_set_defaults before validation.
+# Persist a portable simulatorName if requested; do not check in a machine UDID.

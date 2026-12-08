@@ -1,0 +1,4 @@
+interface:
+  display_name: "Review Code Simplicity"
+  short_description: "Find behavior-preserving complexity reductions"
+  default_prompt: "Use $review-code-simplicity to review the current changes for unnecessary complexity and propose the smallest behavior-preserving simplifications."

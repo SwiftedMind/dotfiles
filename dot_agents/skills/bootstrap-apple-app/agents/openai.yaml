@@ -1,0 +1,4 @@
+interface:
+  display_name: "Bootstrap Apple App"
+  short_description: "Create a clean native iOS or macOS app scaffold"
+  default_prompt: "Use $bootstrap-apple-app to create a new native iOS or macOS SwiftUI app project."

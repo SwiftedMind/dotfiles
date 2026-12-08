@@ -1,0 +1,9 @@
+schemaVersion: 1
+enabledWorkflows:
+  - macos
+  - project-discovery
+sessionDefaults:
+  projectPath: ./__APP_MODULE__.xcodeproj
+  scheme: __APP_NAME__ Visual Inspection
+  configuration: VisualInspection
+  bundleId: __APP_BUNDLE_ID__.visual-inspection

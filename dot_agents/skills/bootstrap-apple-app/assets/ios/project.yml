@@ -1,0 +1,173 @@
+name: __APP_MODULE__
+options:
+  minimumXcodeGenVersion: 2.45.0
+  deploymentTarget:
+    iOS: "__MINIMUM_OS__"
+configs:
+  Debug: debug
+  VisualInspection: debug
+  Release: release
+  Distribution: release
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    LOCALIZATION_PREFERS_STRING_CATALOGS: YES
+    ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS: YES
+    DEAD_CODE_STRIPPING: YES
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+__DEVELOPMENT_TEAM_LINE__
+targets:
+  __APP_MODULE__:
+    type: application
+    platform: iOS
+    deploymentTarget: "__MINIMUM_OS__"
+    sources:
+      - path: __APP_MODULE__/Shared
+        type: syncedFolder
+      - path: __APP_MODULE__/Platforms/iOS
+        type: syncedFolder
+    settings:
+      base:
+        SDKROOT: iphoneos
+        TARGETED_DEVICE_FAMILY: "__DEVICE_FAMILY__"
+        PRODUCT_MODULE_NAME: __APP_MODULE__
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone: "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad: "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"
+        CODE_SIGN_STYLE: Automatic
+      configs:
+        Debug:
+          PRODUCT_BUNDLE_IDENTIFIER: __APP_BUNDLE_ID__.debug
+          PRODUCT_NAME: "__APP_NAME__ Debug"
+        VisualInspection:
+          PRODUCT_BUNDLE_IDENTIFIER: __APP_BUNDLE_ID__.visual-inspection
+          PRODUCT_NAME: "__APP_NAME__ Visual Inspection"
+          SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited) VISUAL_INSPECTION"
+        Release:
+          PRODUCT_BUNDLE_IDENTIFIER: __APP_BUNDLE_ID__.release
+          PRODUCT_NAME: "__APP_NAME__ Release"
+        Distribution:
+          PRODUCT_BUNDLE_IDENTIFIER: __APP_BUNDLE_ID__
+          PRODUCT_NAME: "__APP_NAME__"
+  # Keep this target and its scheme library-only. With the Previews scheme
+  # active, Xcode hosts SwiftUI previews in XCPreviewAgent instead of launching
+  # the product app. See SwiftUIPreviewPerformanceGuide.md before changing its
+  # sources, exclusions, dependencies, scripts, or product type.
+  __APP_MODULE__Previews:
+    type: framework
+    platform: iOS
+    deploymentTarget: "__MINIMUM_OS__"
+    sources:
+      - path: __APP_MODULE__/Shared
+        type: syncedFolder
+      - path: __APP_MODULE__/Platforms/iOS
+        type: syncedFolder
+        excludes:
+          - App
+    settings:
+      base:
+        SDKROOT: iphoneos
+        TARGETED_DEVICE_FAMILY: "__DEVICE_FAMILY__"
+        PRODUCT_NAME: __APP_MODULE__Previews
+        PRODUCT_BUNDLE_IDENTIFIER: __APP_BUNDLE_ID__.preview-library
+        PRODUCT_MODULE_NAME: __APP_MODULE__Previews
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_FILE: ""
+        DEFINES_MODULE: YES
+        SKIP_INSTALL: YES
+        CODE_SIGN_STYLE: Automatic
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited) DEBUG PREVIEW_LIBRARY"
+  __APP_MODULE__Tests:
+    type: bundle.unit-test
+    platform: iOS
+    deploymentTarget: "__MINIMUM_OS__"
+    sources:
+      - path: __APP_MODULE__Tests
+        type: syncedFolder
+    dependencies:
+      - target: __APP_MODULE__
+    settings:
+      base:
+        SDKROOT: iphoneos
+        TARGETED_DEVICE_FAMILY: "__DEVICE_FAMILY__"
+        PRODUCT_BUNDLE_IDENTIFIER: __APP_BUNDLE_ID__.tests
+        GENERATE_INFOPLIST_FILE: YES
+        # Xcode 27 needs the hosted app's object-module path for reliable
+        # @testable import discovery when configurations change PRODUCT_NAME.
+        SWIFT_INCLUDE_PATHS: "$(inherited) $(OBJROOT)/__APP_MODULE__.build/$(CONFIGURATION)$(EFFECTIVE_PLATFORM_NAME)/__APP_MODULE__.build/Objects-normal/$(CURRENT_ARCH)"
+        TEST_TARGET_NAME: __APP_MODULE__
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/$(TEST_HOST_PRODUCT_NAME).app/$(TEST_HOST_PRODUCT_NAME)"
+        BUNDLE_LOADER: "$(TEST_HOST)"
+        CODE_SIGN_STYLE: Automatic
+      configs:
+        Debug:
+          TEST_HOST_PRODUCT_NAME: "__APP_NAME__ Debug"
+        VisualInspection:
+          TEST_HOST_PRODUCT_NAME: "__APP_NAME__ Visual Inspection"
+        Release:
+          TEST_HOST_PRODUCT_NAME: "__APP_NAME__ Release"
+        Distribution:
+          TEST_HOST_PRODUCT_NAME: "__APP_NAME__"
+schemes:
+  "__APP_NAME__ Debug":
+    build:
+      targets:
+        __APP_MODULE__: all
+    run:
+      config: Debug
+    profile:
+      config: Debug
+    analyze:
+      config: Debug
+    archive:
+      config: Debug
+  "__APP_NAME__ Visual Inspection":
+    build:
+      targets:
+        __APP_MODULE__: all
+        __APP_MODULE__Tests: [test]
+    test:
+      config: VisualInspection
+      targets:
+        - __APP_MODULE__Tests
+    run:
+      config: VisualInspection
+    profile:
+      config: VisualInspection
+    analyze:
+      config: VisualInspection
+    archive:
+      config: VisualInspection
+  "__APP_NAME__ Previews":
+    # The app must never be added to this build action. Scheme selection is the
+    # switch that keeps the product executable out of the Canvas host path.
+    build:
+      targets:
+        __APP_MODULE__Previews: all
+  "__APP_NAME__ Release":
+    build:
+      targets:
+        __APP_MODULE__: all
+    run:
+      config: Release
+    profile:
+      config: Release
+    analyze:
+      config: Release
+    archive:
+      config: Release
+  "__APP_NAME__ Distribution":
+    build:
+      targets:
+        __APP_MODULE__: all
+    run:
+      config: Distribution
+    profile:
+      config: Distribution
+    analyze:
+      config: Distribution
+    archive:
+      config: Distribution
