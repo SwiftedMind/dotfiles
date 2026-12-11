@@ -45,10 +45,6 @@ I'm Dennis, a Senior iOS Developer building iOS, iPad, and macOS apps (like Hype
 - Comments clarify intent and usage above definitions, keeping mechanics in the code. Keep comments in sync with changes.
 - If a missing tool would help, ask me to install it instead of working around it.
 
-## Skills
-
-- Web frontends (sites, landing pages, web apps): load the `gemini-frontend-design` skill before designing, building, or restyling the UI, and run its pre-delivery checklist before finishing.
-
 ## Git
 
 - Commit and push only when asked, since a push can deploy. Cover every touched repository and stage explicit paths.
