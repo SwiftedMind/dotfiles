@@ -3,7 +3,7 @@
 ## Visual Quality
 - [ ] Elements >40px for motion, >100px for detail
 - [ ] Readable at full speed without slow-motion
-- [ ] Clear primary, secondary, ambient layers
+- [ ] The primary action is easy to follow
 - [ ] Counter-motion for balance where needed
 - [ ] Natural arcs (unless intentionally mechanical)
 - [ ] 1/3 rule (distance): no unbroken motion >1/3 container
@@ -52,7 +52,6 @@
 - Layout property animation causing jank
 
 ### HIGH
-- Missing secondary layer
 - Duration mismatch with element type
 - Wrong directional easing
 - Inconsistent personality
@@ -60,7 +59,6 @@
 - Missing reduced-motion alternative
 
 ### MEDIUM
-- Missing ambient layer
 - No anticipation phase
 - Overshoot mismatch
 - Could use better arcs

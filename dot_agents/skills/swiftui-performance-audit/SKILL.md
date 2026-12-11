@@ -7,14 +7,14 @@ description: Audit SwiftUI runtime performance from code first. Use when diagnos
 
 ## Quick start
 
-Use this skill to diagnose SwiftUI performance issues from code first, then request profiling evidence when code review alone cannot explain the symptoms.
+Use this skill to diagnose SwiftUI performance issues from code first, then collect profiling evidence when code review alone cannot explain the symptoms.
 
 ## Workflow
 
 1. Classify the symptom: slow rendering, janky scrolling, high CPU, memory growth, hangs, or excessive view updates.
 2. If code is available, start with a code-first review using `references/code-smells.md`.
 3. If code is not available, ask for the smallest useful slice: target view, data flow, reproduction steps, and deployment target.
-4. If code review is inconclusive or runtime evidence is required, guide the user through profiling with `references/profiling-intake.md`.
+4. If code review is inconclusive or runtime evidence is required, collect a trace using `references/profiling-intake.md`.
 5. Summarize likely causes, evidence, remediation, and validation steps using `references/report-template.md`.
 
 ## 1. Intake
@@ -25,7 +25,7 @@ Collect:
 - Data flow: `@State`, `@Binding`, environment dependencies, and observable models.
 - Whether the issue shows up on device or simulator, and whether it was observed in Debug or Release.
 
-Ask the user to classify the issue if possible:
+Classify the reported symptom from the available evidence:
 - CPU spike or battery drain
 - Janky scrolling or dropped frames
 - High memory or image pressure
@@ -51,9 +51,9 @@ Provide:
 - Suggested fixes and refactors.
 - If needed, a minimal repro or instrumentation suggestion.
 
-## 3. Guide the User to Profile
+## 3. Profile the interaction
 
-If code review does not explain the issue, ask for runtime evidence:
+Collect the following evidence where possible. Ask the user only for what you cannot obtain:
 - A trace export or screenshots of the SwiftUI timeline and Time Profiler call tree.
 - Device/OS/build configuration.
 - The exact interaction being profiled.
@@ -82,8 +82,7 @@ Use `references/code-smells.md` for examples, Observation-specific fan-out guida
 
 ## 6. Verify
 
-Ask the user to re-run the same capture and compare with baseline metrics.
-Summarize the delta (CPU, frame drops, memory peak) if provided.
+Repeat the same interaction on the same device and build configuration. Compare CPU, frame drops, or peak memory with the baseline. Request a device capture for checks that require the user’s hardware. Report any gaps.
 
 ## Outputs
 

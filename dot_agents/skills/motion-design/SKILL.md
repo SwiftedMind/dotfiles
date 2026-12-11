@@ -43,7 +43,7 @@ Before creating any animation:
 4. **Duration?** — see duration table below
 5. **Easing family?** — entrance=decelerate, exit=accelerate
 6. **Hero element?** — apply staging principles
-7. **Secondary + ambient layers?** — add richness
+7. **Does supporting motion help?** — keep the primary action clear
 8. **1/3 rules?** — motion distance, simultaneous elements
 
 ---
@@ -58,7 +58,7 @@ Every animation must satisfy three pillars before any technical decisions:
 | **Visual Narrative** | What's the micro-story? | Setup → Action → Resolution |
 | **Motion Craft** | How do we make it believable? | Physics, secondary motion, paths |
 
-**Three motion layers** (flat animation = missing layers):
+**Motion layers** (secondary and ambient are optional):
 - **Primary**: Main action the viewer follows
 - **Secondary**: Supporting richness (shadows, icons shifting)
 - **Ambient**: Background life (gradients, subtle pulses)
@@ -264,7 +264,6 @@ Select ONE archetype per project. Apply consistently.
 1. **Never linear for spatial movement** — always use easing curves (linear only for spinners, progress bars)
 2. **Never opacity-only** for important state changes — combine with position or scale
 3. **Never exceed 1/3 screen** without intermediate keyframe
-4. **Always three motion layers** — primary + secondary + ambient
 
 ### HIGH — strongly follow
 1. Match duration to element type (see tables)
@@ -282,7 +281,7 @@ Select ONE archetype per project. Apply consistently.
 |---------|-------------|-----|
 | Looks robotic | Linear easing or no arcs | Add easing curves + arc paths |
 | Feels too slow | Duration too long for element type | Check duration table, use ease-out |
-| Feels cheap/flat | Missing secondary + ambient | Add shadow motion + background life |
+| Motion feels flat | All elements move in sync | Try a slight delay on a supporting element |
 | Too distracting | Too many elements moving | Apply 1/3 rule, reduce amplitude |
 | No personality | Generic easing everywhere | Apply personality archetype consistently |
 

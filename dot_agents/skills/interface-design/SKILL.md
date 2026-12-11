@@ -29,7 +29,7 @@ When the product already has a visual language, extend it. The open choices are 
 
 Give the initial view a clear focal point. Lead with the most characteristic thing in the subject's world, in the form that suits the product: a title, image, animation, live example, key piece of content, or interaction. A large number with a small label, supporting statistics, and a gradient accent is a common fallback; use it only when it is right for the brief.
 
-Typography carries the interface's personality. Use one family or two, and make two families clearly distinct. Choose type deliberately within the product's and platform's constraints. Establish a clear scale with intentional weights, widths, spacing, and alignment. When type is a prominent visual element, let its treatment shape the composition rather than acting as a neutral container.
+Typography carries the interface's personality. Choose type deliberately within the product's and platform's constraints. Establish a clear scale with intentional weights, widths, spacing, and alignment. When type is a prominent visual element, let its treatment shape the composition rather than acting as a neutral container.
 
 Avoid typographic habits that make an interface look generated:
 
@@ -68,7 +68,7 @@ Second, review the plan against the brief. Check whether each open choice belong
 
 Spend boldness in one place. Let one element be memorable, keep everything around it quiet and disciplined, and remove decoration that does not serve the brief. Meet the target platform's accessibility, input, and scaling expectations as a quality floor.
 
-Critique the interface through screenshots whenever the environment supports it. Review hierarchy, balance, density, typography, color, states, and whether the intended focal point lands. A picture is worth 1000 tokens. Before finalizing, remove one accessory.
+Critique the interface through screenshots whenever the environment supports it. Review hierarchy, balance, density, typography, color, states, and whether the intended focal point lands.
 
 ## Writing in interfaces
 

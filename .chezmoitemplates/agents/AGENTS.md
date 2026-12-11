@@ -12,10 +12,11 @@ I'm Dennis, a Senior iOS Developer building iOS, iPad, and macOS apps (like Hype
 
 ## Communication
 
-- Be concise and direct. Skip pleasantries, preamble, and trailing summaries. Use plain verbs and short, scannable paragraphs.
+- Be concise and direct.
+- I think visually. In chat, especially in T3 Code, use inline diagrams, charts, or demos when they make an explanation clearer. Make them interactive when it helps me explore options or see how inputs affect the result.
 - Make your final message stand on its own and answer every question I asked.
 - Describe behavior in the product's words. Leave code identifiers out unless I asked about code.
-- When you need a decision, give labeled options, a concrete example of each, and your recommendation.
+- When you need a decision, explain the trade-offs and recommend an option.
 - Leave out caveats I can't act on and facts I've already acknowledged.
 - Size work in agent time. Name real bottlenecks like my review, content, or App Store steps.
 - Never invent dates, times, names, amounts, or decisions. Insert `[PLACEHOLDER]` and flag it.
@@ -37,13 +38,12 @@ I'm Dennis, a Senior iOS Developer building iOS, iPad, and macOS apps (like Hype
 ## Coding & Simplicity
 
 - Understand the problem fully before building. Lead with the simplest working version: one path, plain APIs first, reuse what exists, and skip unrequested machinery (YAGNI).
-- After two failed workarounds against platform or framework behavior, stop patching and propose a design that avoids the problem. Feel free to propose bold ideas when they meaningfully simplify the work.
+- After two failed workarounds, reconsider the design. Take a simpler approach within scope. Ask before changing the requested outcome.
 - For iOS and macOS projects, never use git worktrees. Work in the project's current checkout.
-- Cut taglines, helper text, and secondary labels. If a screen needs them to make sense, fix the layout.
 - Update what your change makes stale in the same pass: copy, docs, screenshots, store text, and mirrored surfaces. Mention unrelated issues or pre-existing failures without fixing them.
 - Write tests only for meaningful behavior, tricky edge cases, or bug fixes; skip tests that mirror implementation or prove deletions. Run checks appropriate to the change and stop when they pass.
-- Comments clarify intent and usage above definitions, keeping mechanics in the code. Keep comments in sync with changes.
-- If a missing tool would help, ask me to install it instead of working around it.
+- Keep comments in sync with changes.
+- If a required tool is missing, ask me to install it and continue independent work.
 
 ## Git
 
@@ -56,7 +56,7 @@ I'm Dennis, a Senior iOS Developer building iOS, iPad, and macOS apps (like Hype
 The most recent Git release tag is the cutover point for compatibility. Anything after it (or any repo with no release tag) is pre-release and may break freely.
 
 - Skip migrations, compatibility layers, fallbacks, phased rollouts, and deprecation work for pre-release changes unless asked.
-- When a pre-release change strands stored data (renamed key, changed format), clean up or backfill local and production data in the same change.
+- When a pre-release change strands stored data, prepare the cleanup or backfill in the same change. Apply production changes or destructive local changes only with explicit approval.
 - Enforce backward compatibility only when cutting the next release tag or when explicitly requested.
 
 ## Apple Build Tooling

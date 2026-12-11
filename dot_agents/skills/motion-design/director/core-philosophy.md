@@ -41,7 +41,7 @@ Even a 200ms tooltip fade has implicit setup→action→resolution.
 
 - Secondary offset 50-100ms from primary, different easing
 - Ambient is continuous/slow, never demands attention
-- Primary-only animation feels flat; always add secondary + ambient
+- Use secondary or ambient motion only when it supports the primary action.
 
 ## The 1/3 Screen Rule
 No motion travels >1/3 screen without intermediate keyframe. Break with direction changes, speed shifts, or arc adjustments.

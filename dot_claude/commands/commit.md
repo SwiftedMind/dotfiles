@@ -1,1 +1,1 @@
-Commit all changes. Follow the project's commit guidelines. $ARGUMENTS
+Commit only the requested changes. Follow the project's commit guidelines, stage explicit paths, and verify the staged diff and resulting commit. $ARGUMENTS
