@@ -1,3 +1,9 @@
 .agents/skills/gemini-frontend-design
+.agents/skills/interface-design
+.agents/skills/motion-design
+.agents/skills/review-code-simplicity
 .claude/skills/gemini-frontend-design
+.claude/skills/interface-design
+.claude/skills/motion-design
+.claude/skills/review-code-simplicity
 .gemini/config/AGENTS.md
