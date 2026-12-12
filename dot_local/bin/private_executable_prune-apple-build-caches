@@ -1,0 +1,56 @@
+#!/usr/bin/python3
+"""Preview eligible MCP caches by default. Launchd supplies --scheduled."""
+import argparse
+from datetime import date, datetime
+import json
+from pathlib import Path
+import subprocess
+
+STATE = Path.home() / "Library/Application Support/AppleBuildCacheCleanup"
+TOOLS = ("mobilebuildmcp", "xcodebuildmcp")
+
+
+def due(category, last, today):
+    if category == "testProducts":
+        return (today - last).days >= 7
+    return (today.year, today.month) > (last.year, last.month)
+
+
+def busy():
+    processes = subprocess.check_output(["/bin/ps", "-A", "-o", "comm="], text=True)
+    builders = {"xcodebuild", "swift-build", "swift-test", "swift-frontend", "swiftc",
+                "xctest", "clang", "ld", "XCBBuildService", "XCBuildService"}
+    return any(p.rsplit("/", 1)[-1] in builders or
+               "/Library/Developer/MobileBuildMCP/workspaces/" in p or
+               "/Library/Developer/XcodeBuildMCP/workspaces/" in p
+               for p in processes.splitlines())
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--scheduled", action="store_true")
+    scheduled = parser.parse_args().scheduled
+    today = date.today()
+    for category, age in (("testProducts", "1d"), ("derivedData", "30d")):
+        for tool in TOOLS:
+            stamp = STATE / f"{tool}-{category}"
+            if scheduled and stamp.exists() and not due(category, date.fromisoformat(stamp.read_text().strip()), today):
+                continue
+            if scheduled and busy():
+                print(datetime.now(), "Build in progress. Deferring cleanup.")
+                return
+            command = [f"/opt/homebrew/bin/{tool}", "purge", "--scope", "all",
+                       "--classes", category, "--older-than", age, "--json"]
+            if scheduled:
+                command.extend(["--delete", "--confirm", f"delete-{tool}-storage"])
+            else:
+                command.append("--dry-run")
+            result = json.loads(subprocess.check_output(command))
+            print(datetime.now(), tool, category, result["action"], result["totals"], flush=True)
+            if scheduled and result["action"] == "delete":
+                STATE.mkdir(mode=0o700, parents=True, exist_ok=True)
+                stamp.write_text(today.isoformat())
+
+
+if __name__ == "__main__":
+    main()
