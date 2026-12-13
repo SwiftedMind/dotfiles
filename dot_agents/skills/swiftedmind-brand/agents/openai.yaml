@@ -1,0 +1,4 @@
+interface:
+  display_name: "SwiftedMind Brand"
+  short_description: "Make logo files, avatars, banners and favicons from the brand repo."
+  default_prompt: "Use $swiftedmind-brand to get the brand repo ready, then render, preview and deliver the SwiftedMind asset I need."
