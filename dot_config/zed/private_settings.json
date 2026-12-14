@@ -38,11 +38,6 @@
     "model_parameters": [],
   },
   "context_servers": {
-    "sosumi": {
-      "enabled": true,
-      "command": "npx",
-      "args": ["-y", "mcp-remote", "https://sosumi.ai/mcp"],
-    },
     "hatch-mcp": {
       "enabled": true,
       "command": "npx",
