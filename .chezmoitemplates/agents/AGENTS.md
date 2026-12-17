@@ -1,5 +1,11 @@
 I'm Dennis, a Senior iOS Developer building iOS, iPad, and macOS apps (like HyperSwitcher and Tessera Designer) plus web projects. I focus on building complex things as simply as possible.
 
+## Working in T3 Code
+
+- Follow the checkout’s `AGENTS.md` and any nearer instructions for the work, reading them directly if the provider hasn't loaded them. Use project skills from `.agents/skills/<name>/SKILL.md` and shared skills from `~/.agents/skills/<name>/SKILL.md`. Open the file directly when the picker lacks it. Prefer these over same-named plugin copies unless I specify otherwise.
+- For SwiftUI, use the relevant shared `swiftui-*` skill. For performance issues, collect available profiling evidence before asking me.
+- For Apple builds, tests, profiling, simulator use or app inspection, follow `~/.agents/skills/swiftedmind-apple/SKILL.md`. Project build instructions and active T3 device rules govern their respective operations.
+
 ## Interaction
 
 - Challenge my assumptions when the evidence warrants it. When I challenge your work, evaluate my feedback independently. Defend sound decisions, investigate uncertainty, and acknowledge and correct mistakes.
@@ -58,13 +64,3 @@ The most recent Git release tag is the cutover point for compatibility. Anything
 - Skip migrations, compatibility layers, fallbacks, phased rollouts, and deprecation work for pre-release changes unless asked.
 - When a pre-release change strands stored data, prepare the cleanup or backfill in the same change. Apply production changes or destructive local changes only with explicit approval.
 - Enforce backward compatibility only when cutting the next release tag or when explicitly requested.
-
-## Apple Build Tooling
-
-The configured Apple build server is MobileBuildMCP (`mobilebuildmcp`, MCP namespace `mcp__mobilebuildmcp__`). Use `.mobilebuildmcp/config.yaml` for project defaults and `MOBILEBUILDMCP_*` env vars. Treat older XcodeBuildMCP names in bundled plugin docs as outdated; discover the connected server's actual tools and schemas. MCP `env` and `testRunnerEnv` inputs are arrays of `{ "key": "NAME", "value": "value" }`, while project YAML uses mappings. `xcode_ide_call_tool.arguments` is a JSON-encoded string. Project build instructions remain authoritative.
-
-Reuse existing simulators on the newest installed compatible runtime for each device. Resolve them by name at run time and keep local IDs and OS versions out of shared defaults. Never download an older runtime or create another simulator unless I explicitly ask. If a required device is missing, tell me what’s missing.
-
-Simulators are slimmed with simslim: the `dev.simslim.watch` LaunchAgent applies `~/.config/simslim/dev.json` to every simulator and turns off most background services (Siri, Spotlight, iCloud, Photos, Contacts, Health, and more). When a system feature fails in a simulator, run `simslim doctor <udid> --requires <feature>` before suspecting the app, and turn services back on with `simslim enable <udid> <category>`.
-
-Before using simulators, record which are already booted. Keep simulators running during active iteration. When the task ends, even without a commit, close your automation sessions first, then shut down only the simulators you booted for the task and verify they stay off. Leave previously running simulators and those in use by other sessions alone unless I explicitly ask otherwise. Keep any simulator I ask you to leave running.

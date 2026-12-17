@@ -1,0 +1,3 @@
+interface:
+  display_name: "SwiftedMind Code Review"
+  short_description: "Check regressions and material complexity"

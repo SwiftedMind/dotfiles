@@ -1,0 +1,3 @@
+interface:
+  display_name: "SwiftedMind Apple Validation"
+  short_description: "Verify Apple apps in T3 with MobileBuildMCP"

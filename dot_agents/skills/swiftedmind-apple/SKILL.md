@@ -1,0 +1,18 @@
+---
+name: swiftedmind-apple
+description: Build, test, profile or inspect SwiftedMind Apple apps with MobileBuildMCP and T3 device controls. Use for Apple validation and simulator work, including cleanup.
+---
+
+# Apple validation in T3 Code
+
+Use the project's scheme, isolation rules and validation scope. Check the connected MobileBuildMCP tools and session defaults against `.mobilebuildmcp/config.yaml` before building. Use session-only overrides for the chosen profile or destination. Older plugin references to XcodeBuildMCP mean MobileBuildMCP (`mobilebuildmcp`, `MOBILEBUILDMCP_*`). MCP `env` and `testRunnerEnv` take arrays of `{ "key": "NAME", "value": "value" }`, project YAML uses mappings, and `xcode_ide_call_tool.arguments` takes a JSON-encoded string.
+
+Use MobileBuildMCP for builds, tests, debugging and installation. Follow the active T3 device instructions for simulator interaction. Open the selected device in the Device panel, use its bound command for launches, deep links, input, settings and recording, and inspect with the panel screenshot tool. A script that drives the simulator also needs to follow this route unless Dennis explicitly requests a different one. On Mac, attach Computer Use to the exact built app path. Check changed UI visually and with accessibility evidence. Stop only the app processes you started unless asked to leave them running.
+
+Before using simulators, record the booted set. Resolve each named simulator on the newest compatible installed runtime. Keep machine IDs and OS versions out of shared defaults. Report any missing device. Never download an older runtime or create another simulator unless explicitly asked.
+
+The `dev.simslim.watch` LaunchAgent applies `~/.config/simslim/dev.json` and disables many background services. If a system feature fails, run `simslim doctor <udid> --requires <feature>` first. Restore the required services with `simslim enable <udid> <category>` using the active environment's device rules.
+
+Keep simulators running throughout iteration. At task end, even without a commit, close your own automation sessions first. Shut down only simulators you booted, excluding those still in use elsewhere or requested to stay running. Verify they stay off. Preserve previously running simulators and other sessions.
+
+Keep release signing, distribution and external changes within the authorized scope. Report checks blocked by missing tools or hardware. Reserve timing, gesture feel, keyboard and haptic confirmation for Dennis’s physical device.
