@@ -1,4 +1,4 @@
 interface:
   display_name: "SwiftUI Performance Audit"
-  short_description: "Audit SwiftUI runtime performance"
-  default_prompt: "Use $swiftui-performance-audit to review this SwiftUI code for performance issues and suggest concrete fixes."
+  short_description: "Trace SwiftUI update causes and measure hitches"
+  default_prompt: "Use $swiftui-performance-audit to profile this interaction, verify trace coverage and explain which updates cost time and what caused them."

@@ -1,106 +1,35 @@
 ---
 name: swiftui-performance-audit
-description: Audit SwiftUI runtime performance from code first. Use when diagnosing slow rendering, janky scrolling, expensive updates, or profiling needs.
+description: Diagnose SwiftUI hitches, slow rendering, frequent updates and CPU spikes with Instruments, xctrace, Cause & Effect graphs and repeatable measurements on Apple platforms.
 ---
 
-# SwiftUI Performance Audit
+# SwiftUI performance audit
 
-## Quick start
+Start with the interaction the person experiences. Connect a measurable cost to a specific update, then follow its cause. A large view hierarchy or a busy graph alone is weak evidence.
 
-Use this skill to diagnose SwiftUI performance issues from code first, then collect profiling evidence when code review alone cannot explain the symptoms.
+## Establish a baseline
 
-## Workflow
+- Follow the checkout and [SwiftedMind Apple](../swiftedmind-apple/SKILL.md) for builds, isolated identities, device control and cleanup. Respect read-only requests. Look for an existing replay, fixture, signpost or trace before adding instrumentation or asking for a recording.
+- Define one action and one outcome. Record the device, OS, Xcode, revision, build flags, data size, warm or cold state and how the action was triggered. Prefer an optimized inspection build with symbols. Keep test credentials and storage isolated.
+- Repeat on the same hardware **without Instruments** for timing. Keep actual frame presentation, display callback gaps, time inside a handler and touch latency separate. Never infer gesture feel from a scripted replay.
+- Read the relevant state writes, view inputs and rendering path. Use [code review prompts](references/code-smells.md) for hypotheses. If a trace is unavailable, state what remains unmeasured.
 
-1. Classify the symptom: slow rendering, janky scrolling, high CPU, memory growth, hangs, or excessive view updates.
-2. If code is available, start with a code-first review using `references/code-smells.md`.
-3. If code is not available, ask for the smallest useful slice: target view, data flow, reproduction steps, and deployment target.
-4. If code review is inconclusive or runtime evidence is required, collect a trace using `references/profiling-intake.md`.
-5. Summarize likely causes, evidence, remediation, and validation steps using `references/report-template.md`.
+## Investigate
 
-## 1. Intake
+Follow the [recording and analysis guide](references/profiling-intake.md). Run the bundled helper with Python 3 from this skill's directory. It only reads recordings and writes requested reports. Use the same developer directory for recording and analysis.
 
-Collect:
-- Target view or feature code.
-- Symptoms and exact reproduction steps.
-- Data flow: `@State`, `@Binding`, environment dependencies, and observable models.
-- Whether the issue shows up on device or simulator, and whether it was observed in Debug or Release.
+1. For a SwiftUI interaction, record the shortest meaningful window with the SwiftUI template. For memory growth use Allocations or a memory graph. For GPU or presentation problems use Animation Hitches or a relevant graphics instrument. For a blocked thread inspect Hangs and thread states.
+2. Check the target, run, interaction and data coverage. A successful export and a SwiftUI track can both coexist with zero updates. In that case retain usable samples, report the gap and correct the capture before making claims about dependencies.
+3. Rank expensive individual updates and frequent short ones separately. Correlate with Time Profiler and hitches in the same interval. Inspect the specific update's incoming changes and downstream views with the Cause & Effect Graph when supported. Confirm the interpretation against the source. Keep graph exports bounded.
+4. Explain what work is necessary for the interaction, what appears avoidable and how much it costs. Show a short observed path when useful. Treat missing edges and abbreviated property labels cautiously.
+5. For an authorized fix, change one cause at a time. Repeat the same trace and separate unprofiled measurements. Check the interaction still works, including visual feedback and the final state. A reduction in updates alone does not establish a speedup.
 
-Classify the reported symptom from the available evidence:
-- CPU spike or battery drain
-- Janky scrolling or dropped frames
-- High memory or image pressure
-- Hangs or unresponsive interactions
-- Excessive or unexpectedly broad view updates
+Report the [evidence and remaining gaps](references/report-template.md). Avoid blanket rewrites, speculative caching and pass/fail gates based on raw graph differences.
 
-For the full profiling intake checklist, read `references/profiling-intake.md`.
+## Further reading
 
-## 2. Code-First Review
-
-Focus on:
-- Invalidation storms from broad observation or environment reads.
-- Unstable identity in lists and `ForEach`.
-- Heavy derived work in `body` or view builders.
-- Layout thrash from complex hierarchies, `GeometryReader`, or preference chains.
-- Large image decode or resize work on the main thread.
-- Animation or transition work applied too broadly.
-
-Use `references/code-smells.md` for the detailed smell catalog and fix guidance.
-
-Provide:
-- Likely root causes with code references.
-- Suggested fixes and refactors.
-- If needed, a minimal repro or instrumentation suggestion.
-
-## 3. Profile the interaction
-
-Collect the following evidence where possible. Ask the user only for what you cannot obtain:
-- A trace export or screenshots of the SwiftUI timeline and Time Profiler call tree.
-- Device/OS/build configuration.
-- The exact interaction being profiled.
-- Before/after metrics if the user is comparing a change.
-
-Use `references/profiling-intake.md` for the exact checklist and collection steps.
-
-## 4. Analyze and Diagnose
-
-- Map the evidence to the most likely category: invalidation, identity churn, layout thrash, main-thread work, image cost, or animation cost.
-- Prioritize problems by impact, not by how easy they are to explain.
-- Distinguish code-level suspicion from trace-backed evidence.
-- Call out when profiling is still insufficient and what additional evidence would reduce uncertainty.
-
-## 5. Remediate
-
-Apply targeted fixes:
-- Narrow state scope and reduce broad observation fan-out.
-- Stabilize identities for `ForEach` and lists.
-- Move heavy work out of `body` into derived state updated from inputs, model-layer precomputation, memoized helpers, or background preprocessing. Use `@State` only for view-owned state, not as an ad hoc cache for arbitrary computation.
-- Use `equatable()` only when equality is cheaper than recomputing the subtree and the inputs are truly value-semantic.
-- Downsample images before rendering.
-- Reduce layout complexity or use fixed sizing where possible.
-
-Use `references/code-smells.md` for examples, Observation-specific fan-out guidance, and remediation patterns.
-
-## 6. Verify
-
-Repeat the same interaction on the same device and build configuration. Compare CPU, frame drops, or peak memory with the baseline. Request a device capture for checks that require the user’s hardware. Report any gaps.
-
-## Outputs
-
-Provide:
-- A short metrics table (before/after if available).
-- Top issues (ordered by impact).
-- Proposed fixes with estimated effort.
-
-Use `references/report-template.md` when formatting the final audit.
-
-## References
-
-- Profiling intake and collection checklist: `references/profiling-intake.md`
-- Common code smells and remediation patterns: `references/code-smells.md`
-- Audit output template: `references/report-template.md`
-- Add Apple documentation and WWDC resources under `references/` as they are supplied by the user.
-- Optimizing SwiftUI performance with Instruments: `references/optimizing-swiftui-performance-instruments.md`
-- Understanding and improving SwiftUI performance: `references/understanding-improving-swiftui-performance.md`
-- Understanding hangs in your app: `references/understanding-hangs-in-your-app.md`
-- Demystify SwiftUI performance (WWDC23): `references/demystify-swiftui-performance-wwdc23.md`
-- In addition to the references above, use web search to consult current Apple Developer documentation when Instruments workflows or SwiftUI performance guidance may have changed.
+- [SwiftUI in Instruments](references/optimizing-swiftui-performance-instruments.md)
+- [View updates and hitches](references/understanding-improving-swiftui-performance.md)
+- [Demystify SwiftUI performance](references/demystify-swiftui-performance-wwdc23.md)
+- [Understanding hangs](references/understanding-hangs-in-your-app.md)
+- Check the installed CLI help and current Apple documentation when Xcode capabilities change.

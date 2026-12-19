@@ -9,6 +9,8 @@ Use the project's scheme, isolation rules and validation scope. Check the connec
 
 Use MobileBuildMCP for builds, tests, debugging and installation. Follow the active T3 device instructions for simulator interaction. Open the selected device in the Device panel, use its bound command for launches, deep links, input, settings and recording, and inspect with the panel screenshot tool. A script that drives the simulator also needs to follow this route unless Dennis explicitly requests a different one. On Mac, attach Computer Use to the exact built app path. Check changed UI visually and with accessibility evidence. Stop only the app processes you started unless asked to leave them running.
 
+For SwiftUI profiling, use the shared [performance audit](../swiftui-performance-audit/SKILL.md). Prefer the project's isolated replay on physical hardware. Use the active Xcode's `xcrun xctrace` for Instruments recordings and analysis. Distinguish a profiler launch from attaching to an existing process. Respect the project's app identity and the device controls above.
+
 Before using simulators, record the booted set. Resolve each named simulator on the newest compatible installed runtime. Keep machine IDs and OS versions out of shared defaults. Report any missing device. Never download an older runtime or create another simulator unless explicitly asked.
 
 The `dev.simslim.watch` LaunchAgent applies `~/.config/simslim/dev.json` and disables many background services. If a system feature fails, run `simslim doctor <udid> --requires <feature>` first. Restore the required services with `simslim enable <udid> <category>` using the active environment's device rules.

@@ -3,7 +3,7 @@ I'm Dennis, a Senior iOS Developer building iOS, iPad, and macOS apps (like Hype
 ## Working in T3 Code
 
 - Follow the checkout’s `AGENTS.md` and any nearer instructions for the work, reading them directly if the provider hasn't loaded them. Use project skills from `.agents/skills/<name>/SKILL.md` and shared skills from `~/.agents/skills/<name>/SKILL.md`. Open the file directly when the picker lacks it. Prefer these over same-named plugin copies unless I specify otherwise.
-- For SwiftUI, use the relevant shared `swiftui-*` skill. For performance issues, collect available profiling evidence before asking me.
+- For SwiftUI, use the relevant shared `swiftui-*` skill. For performance issues, collect available profiling evidence before asking me. Use `swiftui-performance-audit` for SwiftUI. Check the recording contains updates for the interaction, trace their causes when available and repeat the same measurement after a fix.
 - For Apple builds, tests, profiling, simulator use or app inspection, follow `~/.agents/skills/swiftedmind-apple/SKILL.md`. Project build instructions and active T3 device rules govern their respective operations.
 
 ## Interaction

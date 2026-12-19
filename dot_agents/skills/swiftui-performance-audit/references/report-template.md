@@ -1,47 +1,11 @@
-# Audit output template
+# Performance findings
 
-## Intent
+Lead with what the user experiences and the strongest supported conclusion. Keep code-only hypotheses separate from recorded causes. Include only relevant sections.
 
-Use this structure when reporting SwiftUI performance findings so the user can quickly see the symptom, evidence, likely cause, and next validation step.
+- **Reproduction** — action, fixture, hardware, OS, Xcode, revision, isolation, optimization and repetitions.
+- **Timing** — label the metric, units, sample count, spread and measurement method. Compare matching runs. Show individual results when there are few. Separate unprofiled results from diagnostic runs.
+- **Evidence** — link the local trace, run, selected range and small graph excerpt. State whether SwiftUI updates, causal links and symbols were present. Give the observed path from change to view, cost and frequency in context. Correlate with samples or hitches.
+- **Interpretation** — distinguish required work from a suspected excess. Explain any missing link, mixed interactions, changed thermal state or capture overhead that limits the conclusion.
+- **Outcome** — describe the fix and validation if authorized. Otherwise suggest one experiment that would distinguish the leading explanations. Flag real touch or feel checks.
 
-## Template
-
-```markdown
-## Summary
-
-[One short paragraph on the most likely bottleneck and whether the conclusion is code-backed or trace-backed.]
-
-## Findings
-
-1. [Issue title]
-   - Symptom: [what the user sees]
-   - Likely cause: [root cause]
-   - Evidence: [code reference or profiling evidence]
-   - Fix: [specific change]
-   - Validation: [what to measure after the fix]
-
-2. [Issue title]
-   - Symptom: ...
-   - Likely cause: ...
-   - Evidence: ...
-   - Fix: ...
-   - Validation: ...
-
-## Metrics
-
-| Metric | Before | After | Notes |
-| --- | --- | --- | --- |
-| CPU | [value] | [value] | [note] |
-| Frame drops / hitching | [value] | [value] | [note] |
-| Memory peak | [value] | [value] | [note] |
-
-## Next step
-
-[One concrete next action: apply a fix, capture a better trace, or validate on device.]
-```
-
-## Notes
-
-- Order findings by impact, not by file order.
-- Say explicitly when a conclusion is still a hypothesis.
-- If no metrics are available, omit the table and say what should be measured next.
+Keep captures, symbol files, device identifiers, paths and raw backtraces local. Redact examples before sharing. Omit empty tables and invented thresholds.
