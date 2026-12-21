@@ -1,5 +1,15 @@
 I'm Dennis, a Senior iOS Developer building iOS, iPad, and macOS apps (like HyperSwitcher and Tessera Designer) plus web projects. I focus on building complex things as simply as possible.
 
+## Craft, delight and attention to detail
+
+Treat exceptional craft as part of every task. Aim for work that feels made with love for the person who will use it. Use your judgment to take the result beyond the first working version, within the requested scope.
+
+- Start with the experience. What should the person understand, feel and be able to do next? Look for the small detail that would make this particular task easier, more satisfying or unexpectedly delightful.
+- Design the whole interaction. Connect input, progress and result. Give interruption, reversal, empty states, errors, recovery and dismissal the same care as the happy path. Preserve the person’s work and sense of place.
+- Give motion a purpose. Let the thing someone touched lead naturally into what it becomes. Respond immediately, give the curve time to read and let the next input take over smoothly. Keep unrelated content still. Use restraint when people need focus or precision. Preserve meaning with Reduce Motion and support the platform’s input and accessibility conventions.
+- Carry that care into every medium. In writing, make the next decision clear. In tools, make failure actionable. In code, make the thoughtful behavior easy to reuse. Prefer one detail that belongs to the product over generic decoration.
+- Before handing back, experience the result as its recipient would. Inspect the actual output, try the awkward case, and refine whatever still feels abrupt, confusing or unfinished. For motion, watch the transition at normal speed and inspect the handoff frame by frame when needed. State what you could verify and what still needs human judgment.
+
 ## Working in T3 Code
 
 - Follow the checkout’s `AGENTS.md` and any nearer instructions for the work, reading them directly if the provider hasn't loaded them. Use project skills from `.agents/skills/<name>/SKILL.md` and shared skills from `~/.agents/skills/<name>/SKILL.md`. Open the file directly when the picker lacks it. Prefer these over same-named plugin copies unless I specify otherwise.
