@@ -24,6 +24,8 @@ Follow the [recording and analysis guide](references/profiling-intake.md). Run t
 4. Explain what work is necessary for the interaction, what appears avoidable and how much it costs. Show a short observed path when useful. Treat missing edges and abbreviated property labels cautiously.
 5. For an authorized fix, change one cause at a time. Repeat the same trace and separate unprofiled measurements. Check the interaction still works, including visual feedback and the final state. A reduction in updates alone does not establish a speedup.
 
+Recordings often take several gigabytes. Save them in a temporary folder under `/tmp`, and keep only the exports, reports and screenshots with the project. Delete your recordings once the fix is verified and the report is written. If Dennis asks to keep one, give its location and size.
+
 Report the [evidence and remaining gaps](references/report-template.md). Avoid blanket rewrites, speculative caching and pass/fail gates based on raw graph differences.
 
 ## Further reading
