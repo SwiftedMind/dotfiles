@@ -68,7 +68,7 @@ After generation:
 
 ## Validate the result
 
-Use MobileBuildMCP exclusively for Apple-platform builds, tests, runs, launches, debugging, and app lifecycle operations. Confirm session defaults before the first operation and use the configured Visual Inspection scheme. Do not invoke `xcodebuild` directly, add a manual build/run shell script, or wire a shell-based Run action. This requirement takes precedence over shell-first or Run-script guidance in other skills, including Build macOS Apps. If the required MCP tools are unavailable, report that limitation and leave dependent validation pending; do not fall back to CLI commands.
+Follow the shared `swiftedmind-apple` skill for simulator selection, interaction and cleanup. Use MobileBuildMCP exclusively for builds, tests, installation, debugging and macOS app lifecycle. Confirm the Visual Inspection scheme before building. Do not invoke `xcodebuild` directly or add shell build or run actions. If MCP tools are missing, report blocked checks without a CLI fallback.
 
 Validate in this order:
 
@@ -77,8 +77,8 @@ Validate in this order:
 3. Run the generated Swift Testing target through the same scheme and configuration. An empty suite is intentional until real domain behavior exists; do not add a tautological sample test.
 4. Build the launch-free Previews scheme and confirm its build action contains only the preview framework.
 5. Select the Previews scheme in Xcode, render the generated `MainView` preview, and confirm Canvas diagnostics use the framework with `XCPreviewAgent`, not the product app. A framework build through MobileBuildMCP is necessary but is not Canvas proof.
-6. Use MobileBuildMCP to resolve the exact Visual Inspection app. On macOS, launch that app path. On iOS, boot the selected simulator if needed, install that simulator build and launch its Visual Inspection bundle ID on the selected simulator. Inspect its running UI with screenshot and accessibility evidence; for a universal iOS app, check both iPhone and iPad layouts.
-7. Use MobileBuildMCP to stop only the process launched for validation.
+6. Use MobileBuildMCP to resolve the exact Visual Inspection app. On macOS, launch that app path. On iOS, install the matching build and launch it through T3’s Device panel. Inspect its running UI with screenshot and accessibility evidence; for a universal iOS app, check both iPhone and iPad layouts.
+7. Stop only the process launched for validation and follow the shared simulator cleanup rules.
 8. Run SwiftFormat on generated Swift files, review the focused diff, and run `git diff --check` when the target is a Git worktree.
 
 If the current tools cannot control Xcode Canvas or inspect the running app, report those checks as unverified rather than inferring them from a successful build. Report project generation, build, tests, previews, runtime UI, signing, and Git initialization as separate outcomes. Simulator validation does not verify device provisioning or distribution signing. A successful build is not runtime proof.

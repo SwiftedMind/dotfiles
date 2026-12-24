@@ -12,6 +12,7 @@ Treat exceptional craft as part of every task. Aim for work that feels made with
 
 ## Working in T3 Code
 
+- Work in the thread’s workspace. If a related repository isn’t beside it, locate it through T3 Code.
 - Follow the checkout’s `AGENTS.md` and any nearer instructions for the work, reading them directly if the provider hasn't loaded them. Use project skills from `.agents/skills/<name>/SKILL.md` and shared skills from `~/.agents/skills/<name>/SKILL.md`. Open the file directly when the picker lacks it. Prefer these over same-named plugin copies unless I specify otherwise.
 - For SwiftUI, use the relevant shared `swiftui-*` skill. For performance issues, collect available profiling evidence before asking me. Use `swiftui-performance-audit` for SwiftUI. Check the recording contains updates for the interaction, trace their causes when available and repeat the same measurement after a fix.
 - For Apple builds, tests, profiling, simulator use or app inspection, follow `~/.agents/skills/swiftedmind-apple/SKILL.md`. Project build instructions and active T3 device rules govern their respective operations.
@@ -55,7 +56,6 @@ Treat exceptional craft as part of every task. Aim for work that feels made with
 
 - Focus on the requested outcome, constraints, and acceptance criteria. Choose the simplest implementation that satisfies them. Prefer existing patterns and plain APIs. Avoid speculative abstractions.
 - When an approach fails, investigate why and try alternatives within scope. Reconsider the design when necessary. Ask before changing the requested outcome. If blocked, complete everything else you can.
-- For iOS and macOS projects, never use git worktrees. Work in the project's current checkout.
 - Update what your change makes stale in the same pass: copy, docs, screenshots, store text, and mirrored surfaces. Mention unrelated issues or pre-existing failures without fixing them.
 - Write tests only for meaningful behavior, tricky edge cases, or bug fixes; skip tests that mirror implementation or prove deletions. Run checks appropriate to the change and stop when they pass.
 - Keep comments in sync with changes.

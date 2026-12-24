@@ -23,7 +23,7 @@ Open `__APP_MODULE__.xcodeproj` and use the `__APP_NAME__ Visual Inspection` sch
 
 ## Build, test, and run
 
-Use MobileBuildMCP exclusively with the defaults in `.mobilebuildmcp/config.yaml`. Confirm session defaults before the first build, test, or launch. For iOS, list available simulators and select one matching the device family before validation. Simulator builds do not verify physical-device provisioning. Use the Visual Inspection scheme for app validation and the Previews scheme for framework builds.
+Use MobileBuildMCP with the defaults in `.mobilebuildmcp/config.yaml`. Confirm session defaults before the first build, test, or launch. For iOS, follow the shared `swiftedmind-apple` skill for simulator selection, interaction and cleanup. Simulator builds do not verify physical-device provisioning. Use the Visual Inspection scheme for app validation and the Previews scheme for framework builds.
 
 Do not add a manual build/run shell script or a shell-based Run action. If the required MCP tools are unavailable, report the limitation without a CLI fallback.
 

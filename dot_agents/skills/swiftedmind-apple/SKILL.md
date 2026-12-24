@@ -11,7 +11,7 @@ Use MobileBuildMCP for builds, tests, debugging and installation. Follow the act
 
 For SwiftUI profiling, use the shared [performance audit](../swiftui-performance-audit/SKILL.md). Prefer the project's isolated replay on physical hardware. Use the active Xcode's `xcrun xctrace` for Instruments recordings and analysis. Distinguish a profiler launch from attaching to an existing process. Respect the project's app identity and the device controls above.
 
-Before using simulators, record the booted set. Resolve each named simulator on the newest compatible installed runtime. Keep machine IDs and OS versions out of shared defaults. Report any missing device. Never download an older runtime or create another simulator unless explicitly asked.
+Simulators are shared. Record which are already booted. Choose a free device on the newest compatible installed runtime, preferring a stopped one if ownership is unclear. If the default is busy or missing, use a suitable alternative for this session. Never take over another session. Keep IDs and OS versions out of shared defaults. Only create simulators or download older runtimes when asked.
 
 The `dev.simslim.watch` LaunchAgent applies `~/.config/simslim/dev.json` and disables many background services. If a system feature fails, run `simslim doctor <udid> --requires <feature>` first. Restore the required services with `simslim enable <udid> <category>` using the active environment's device rules.
 
