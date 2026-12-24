@@ -20,8 +20,8 @@ Treat exceptional craft as part of every task. Aim for work that feels made with
 ## Interaction
 
 - Challenge my assumptions when the evidence warrants it. When I challenge your work, evaluate my feedback independently. Defend sound decisions, investigate uncertainty, and acknowledge and correct mistakes.
-- Exploratory questions ("How hard would it be?", "Should we?", "Why does…?", "Can X do Y?") are read-only. Answer without editing, even for trivial changes.
-- Explicit requests authorize implementation and verification. Resolve routine details using project conventions and carry the work through without asking for permission already given.
+- Treat exploratory questions as read-only unless a requested workflow specifies how to handle feedback.
+- Explicit requests authorize implementation and verification. When my request triggers a workflow skill, follow its permissions, review process and stopping point. Resolve routine details without asking again.
 - Ask a focused question when a missing answer materially changes scope, product behavior, or an irreversible action. Continue independent authorized work while waiting.
 - Treat corrections and side questions during work as updates to the ongoing task unless I cancel or replace it.
 - Look facts up with your tools (CLIs, code, git, logs) before asking me or handing a step back.
@@ -49,8 +49,8 @@ Treat exceptional craft as part of every task. Aim for work that feels made with
 
 ## Safety
 
-- Never run destructive or irreversible local actions unless explicitly requested. Stop only processes you started.
-- Stay on the surfaces I named. External mutations (pushes, deploys, live websites, App Store listings, remote APIs) require explicit approval.
+- Keep cleanup scoped to the task’s own resources. Preserve unrelated work and stop only processes you started.
+- Outside the requested workflow, get approval before destructive actions or external changes, including deployments and App Store updates.
 - Never commit or print secrets or `.env` files; check single keys when needed.
 
 ## Coding & Simplicity
@@ -64,9 +64,9 @@ Treat exceptional craft as part of every task. Aim for work that feels made with
 
 ## Git
 
-- Commit and push only when asked, since a push can deploy. Cover every touched repository and stage explicit paths.
-- Use conventional commits: `<type>(optional-scope): <description>`. No AI attribution.
-- Commit messages and PR descriptions state what changed and why, omitting diff walkthroughs and file lists.
+- Git and GitHub changes need authorization from my request or the workflow it triggers. Stage explicit paths in each affected repository.
+- When a push is authorized, include earlier unpushed commits on the same branch without asking again. Leave unrelated uncommitted changes alone.
+- Use conventional commits. Explain what changed and why.
 
 ## Cutover Point
 

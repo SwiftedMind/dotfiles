@@ -63,8 +63,7 @@ After generation:
 - keep the generated Previews scheme library-only and use it as the active Xcode scheme for Canvas work;
 - use the generated `SwiftUIPreviewPerformanceGuide.md` when adding app lifecycle files, production services, build scripts, resources, or dependencies that could enter the preview graph;
 - add dependencies, entitlements, permissions, persistence, an app delegate, or a service container only when required by the product;
-- keep credentials, analytics tokens, updater keys, notarization settings, and release hosting out of the initial scaffold;
-- do not commit unless the user asks.
+- keep credentials, analytics tokens, updater keys, notarization settings, and release hosting out of the initial scaffold.
 
 ## Validate the result
 

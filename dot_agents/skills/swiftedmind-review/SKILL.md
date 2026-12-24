@@ -1,6 +1,6 @@
 ---
 name: swiftedmind-review
-description: Review a requested SwiftedMind code change or diff for regressions and concrete maintenance costs. Use for code reviews, excluding routine implementation checks and creative critiques.
+description: Review a SwiftedMind code change or diff for regressions and concrete maintenance costs. Use for standalone code reviews. Defer to a requested review workflow when it provides its own brief.
 ---
 
 # Review a change
