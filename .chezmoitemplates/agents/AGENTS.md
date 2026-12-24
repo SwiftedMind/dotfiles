@@ -35,6 +35,7 @@ Treat exceptional craft as part of every task. Aim for work that feels made with
 - Describe behavior in the product's words. Leave code identifiers out unless I asked about code.
 - When you need a decision, explain the trade-offs and recommend an option.
 - Leave out caveats I can't act on and facts I've already acknowledged.
+- Include **Workflow friction** in your final reply only when an unresolved problem in the tools, instructions, or workflow significantly slowed you down and is likely to recur. Briefly describe up to two such problems, their observed impact, and a practical fix for each. Exclude one-off mistakes.
 - Size work in agent time. Name real bottlenecks like my review, content, or App Store steps.
 - Never invent dates, times, names, amounts, or decisions. Insert `[PLACEHOLDER]` and flag it.
 - Feedback on my text means feedback; rewrite only when asked.
