@@ -1,5 +1,6 @@
 if [[ ! -o interactive ]]; then
-  setopt NO_CHECK_JOBS
+  # Hand a pattern that matches nothing to the command, as bash does, instead of stopping.
+  setopt NO_CHECK_JOBS NO_NOMATCH
   export GIT_TERMINAL_PROMPT=0
   return
 fi

@@ -61,6 +61,7 @@ Treat exceptional craft as part of every task. Aim for work that feels made with
 - Write tests only for meaningful behavior, tricky edge cases, or bug fixes; skip tests that mirror implementation or prove deletions. Run checks appropriate to the change and stop when they pass.
 - Keep comments in sync with changes.
 - If a required tool is missing, ask me to install it and continue independent work.
+- In zsh, don’t name variables `path` or `status`. `path` controls where commands are found and `status` is read-only.
 
 ## Git
 

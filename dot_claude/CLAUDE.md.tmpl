@@ -1,1 +1,4 @@
-{{ template "agents/AGENTS.md" . -}}
+{{ template "agents/AGENTS.md" . }}
+## Delete guard
+
+A guard blocks many destructive commands. To force-delete your own temporary files, write each path in full from `/tmp/`, unquoted, without variables or `..`. On a Mac, `/private/tmp` is the same folder. Ask me before anything else it blocks.
