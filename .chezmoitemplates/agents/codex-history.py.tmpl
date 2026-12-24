@@ -1,0 +1,33 @@
+#!{{ if stat "/opt/homebrew/bin/python3" }}/opt/homebrew/bin/python3{{ else }}/usr/bin/env python3{{ end }}
+import re
+import sys
+import tomllib
+
+source = sys.stdin.read()
+config = tomllib.loads(source)
+history = config.setdefault("history", {})
+if history.get("persistence") == "save-all" and "max_bytes" not in history:
+    sys.stdout.write(source)
+    sys.exit()
+
+# Keep comments and formatting outside the history settings. Check the
+# parsed result before handing anything back to chezmoi.
+history["persistence"] = "save-all"
+history.pop("max_bytes", None)
+setting = 'persistence = "save-all"'
+header = re.search(r"(?m)^[ \t]*\[history\][ \t]*(?:#.*)?$", source)
+if header:
+    start = header.end()
+    section = re.split(r"(?m)^(?=[ \t]*\[)", source[start:], maxsplit=1)
+    body = re.sub(r"(?m)^[ \t]*(?:persistence|max_bytes)[ \t]*=.*\n?", "", section[0])
+    result = source[:start] + "\n" + setting + (body or "\n") + "".join(section[1:])
+else:
+    # Dotted keys and inline tables are also valid at the top level.
+    prefix = re.split(r"(?m)^(?=[ \t]*\[)", source, maxsplit=1)[0]
+    cleaned = re.sub(r"(?m)^[ \t]*history(?:\.(?:persistence|max_bytes))?[ \t]*=.*\n?", "", prefix)
+    result = (cleaned + source[len(prefix):]).rstrip("\n")
+    result += ("\n\n" if result else "") + "[history]\n" + setting + "\n"
+
+if tomllib.loads(result) != config:
+    sys.exit("Cannot safely update Codex history. Check the [history] table in config.toml.")
+sys.stdout.write(result)

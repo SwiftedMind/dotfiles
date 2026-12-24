@@ -3,6 +3,11 @@
 .codex/skills
 .config/raycast
 
+{{ if or (ne .chezmoi.os "darwin") (not (stat (joinPath .chezmoi.homeDir "Library/Developer/Xcode/CodingAssistant/codex"))) }}
+# Xcode creates its own Codex home when the agent is installed.
+Library/Developer
+{{ end }}
+
 # Repository metadata
 .editorconfig
 .gitignore

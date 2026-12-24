@@ -1,0 +1,26 @@
+#!/usr/bin/env python3
+import json
+import sys
+
+# Six calendar months can span 184 days.
+days = 185
+source = sys.stdin.read()
+settings = json.loads(source or "{}")
+{{ if eq . "claude" }}
+settings["cleanupPeriodDays"] = max(days, settings.get("cleanupPeriodDays", 0))
+{{ else }}
+settings["deleteOldToolCalls"] = False
+usage = settings.get("usageHistoryRetentionDays", 0)
+if usage != "unlimited":
+    settings["usageHistoryRetentionDays"] = max(days, usage)
+
+# An explicit null disables T3's browser capture cleanup.
+cleanup = settings.setdefault("storageCleanup", {})
+captures = cleanup.get("browserArtifactsAfterDays", days)
+if captures is not None:
+    cleanup["browserArtifactsAfterDays"] = max(days, captures)
+{{ end }}
+if source and settings == json.loads(source):
+    sys.stdout.write(source)
+else:
+    print(json.dumps(settings, indent=2, ensure_ascii=False))
