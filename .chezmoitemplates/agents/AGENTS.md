@@ -49,7 +49,7 @@ Treat exceptional craft as part of every task. Aim for work that feels made with
 
 ## Safety
 
-- Keep cleanup scoped to the task’s own resources. Preserve unrelated work and stop only processes you started.
+- Keep cleanup scoped to the task’s own resources. Preserve unrelated work and stop only processes you started. Visual Inspection apps on my iPhones and iPads are the exception. They exist for agents to test with, so close, replace or relaunch them without asking, even if you didn’t open them. If another thread is testing or recording on that device, use a different one or continue with other work until it’s free. Keep the app’s data, and leave my Debug, beta and App Store apps alone.
 - Outside the requested workflow, get approval before destructive actions or external changes, including deployments and App Store updates.
 - Never commit or print secrets or `.env` files; check single keys when needed.
 
