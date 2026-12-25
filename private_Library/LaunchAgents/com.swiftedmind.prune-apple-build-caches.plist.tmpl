@@ -6,9 +6,16 @@
     <string>com.swiftedmind.prune-apple-build-caches</string>
     <key>ProgramArguments</key>
     <array>
-        <string>/Users/swiftedmind/.local/bin/prune-apple-build-caches</string>
+        <string>{{ .chezmoi.homeDir }}/.local/bin/prune-apple-build-caches</string>
         <string>--scheduled</string>
     </array>
+    <key>EnvironmentVariables</key>
+    <dict>
+        <key>PATH</key>
+        <string>/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+        <key>DEVELOPER_DIR</key>
+        <string>/Applications/Xcode.app/Contents/Developer</string>
+    </dict>
     <key>ProcessType</key>
     <string>Background</string>
     <key>RunAtLoad</key>
@@ -19,8 +26,8 @@
         <key>Minute</key><integer>15</integer>
     </dict>
     <key>StandardOutPath</key>
-    <string>/Users/swiftedmind/Library/Logs/AppleBuildCacheCleanup.log</string>
+    <string>{{ .chezmoi.homeDir }}/Library/Logs/AppleBuildCacheCleanup.log</string>
     <key>StandardErrorPath</key>
-    <string>/Users/swiftedmind/Library/Logs/AppleBuildCacheCleanup.log</string>
+    <string>{{ .chezmoi.homeDir }}/Library/Logs/AppleBuildCacheCleanup.log</string>
 </dict>
 </plist>

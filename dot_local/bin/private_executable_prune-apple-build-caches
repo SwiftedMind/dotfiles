@@ -1,55 +1,209 @@
-#!/usr/bin/python3
-"""Preview eligible MCP caches by default. Launchd supplies --scheduled."""
+#!/usr/bin/env python3
+"""Preview eligible Apple build caches by default. Launchd supplies --scheduled."""
 import argparse
 from datetime import date, datetime
 import json
+import os
 from pathlib import Path
+import shutil
 import subprocess
+import time
 
 STATE = Path.home() / "Library/Application Support/AppleBuildCacheCleanup"
+CODE_ROOT = Path.home() / "Code"
 TOOLS = ("mobilebuildmcp", "xcodebuildmcp")
+MCP_POLICIES = (
+    ("testProducts", "1d", 1),   # daily, keep last 24h
+    ("derivedData", "14d", 7),   # weekly, keep last 14d
+)
+REPO_CACHE_POLICIES = (
+    ("repo-derivedData", ".xcode-deriveddata", 14, 7, {"indexing"}),
+    ("repo-visualInspection", ".visual-inspection", 7, 7, set()),
+)
 
 
-def due(category, last, today):
-    if category == "testProducts":
-        return (today - last).days >= 7
-    return (today.year, today.month) > (last.year, last.month)
+def due(last: date, today: date, interval_days: int) -> bool:
+    return (today - last).days >= interval_days
 
 
-def busy():
+def busy() -> bool:
     processes = subprocess.check_output(["/bin/ps", "-A", "-o", "comm="], text=True)
-    builders = {"xcodebuild", "swift-build", "swift-test", "swift-frontend", "swiftc",
-                "xctest", "clang", "ld", "XCBBuildService", "XCBuildService"}
-    return any(p.rsplit("/", 1)[-1] in builders or
-               "/Library/Developer/MobileBuildMCP/workspaces/" in p or
-               "/Library/Developer/XcodeBuildMCP/workspaces/" in p
-               for p in processes.splitlines())
+    builders = {
+        "xcodebuild", "swift-build", "swift-test", "swift-frontend", "swiftc",
+        "xctest", "clang", "ld", "XCBBuildService", "XCBuildService",
+    }
+    return any(
+        p.rsplit("/", 1)[-1] in builders
+        or "/Library/Developer/MobileBuildMCP/workspaces/" in p
+        or "/Library/Developer/XcodeBuildMCP/workspaces/" in p
+        or "/.xcode-deriveddata/" in p
+        for p in processes.splitlines()
+    )
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--scheduled", action="store_true")
-    scheduled = parser.parse_args().scheduled
-    today = date.today()
-    for category, age in (("testProducts", "1d"), ("derivedData", "30d")):
+def newest_mtime(path: Path, max_depth: int = 3) -> float:
+    """Estimate last activity without walking millions of deep files."""
+    try:
+        newest = path.lstat().st_mtime
+    except OSError:
+        return time.time()
+    if not path.is_dir():
+        return newest
+    stack = [(path, 0)]
+    while stack:
+        cur, depth = stack.pop()
+        if depth >= max_depth:
+            continue
+        try:
+            with os.scandir(cur) as it:
+                for entry in it:
+                    try:
+                        st = entry.stat(follow_symlinks=False)
+                    except OSError:
+                        continue
+                    if st.st_mtime > newest:
+                        newest = st.st_mtime
+                    if entry.is_dir(follow_symlinks=False):
+                        stack.append((Path(entry.path), depth + 1))
+        except OSError:
+            continue
+    return newest
+
+
+def dir_size_bytes(path: Path) -> int:
+    if not path.exists():
+        return 0
+    if path.is_symlink() or not path.is_dir():
+        try:
+            return path.lstat().st_size
+        except OSError:
+            return 0
+    total = 0
+    stack = [path]
+    while stack:
+        cur = stack.pop()
+        try:
+            with os.scandir(cur) as it:
+                for entry in it:
+                    try:
+                        if entry.is_dir(follow_symlinks=False):
+                            stack.append(Path(entry.path))
+                        else:
+                            total += entry.stat(follow_symlinks=False).st_size
+                    except OSError:
+                        continue
+        except OSError:
+            continue
+    return total
+
+
+def prune_mcp(scheduled: bool, today: date) -> bool:
+    """Returns False if deferred due to an active build."""
+    for category, age, interval_days in MCP_POLICIES:
         for tool in TOOLS:
-            stamp = STATE / f"{tool}-{category}"
-            if scheduled and stamp.exists() and not due(category, date.fromisoformat(stamp.read_text().strip()), today):
+            binary = Path(f"/opt/homebrew/bin/{tool}")
+            if not binary.exists():
                 continue
+            stamp = STATE / f"{tool}-{category}"
+            if scheduled and stamp.exists():
+                try:
+                    if not due(date.fromisoformat(stamp.read_text().strip()), today, interval_days):
+                        continue
+                except ValueError:
+                    pass
             if scheduled and busy():
-                print(datetime.now(), "Build in progress. Deferring cleanup.")
-                return
-            command = [f"/opt/homebrew/bin/{tool}", "purge", "--scope", "all",
-                       "--classes", category, "--older-than", age, "--json"]
+                print(datetime.now(), "Build in progress. Deferring cleanup.", flush=True)
+                return False
+            command = [
+                str(binary), "purge", "--scope", "all",
+                "--classes", category, "--older-than", age, "--json",
+            ]
             if scheduled:
                 command.extend(["--delete", "--confirm", f"delete-{tool}-storage"])
             else:
                 command.append("--dry-run")
-            result = json.loads(subprocess.check_output(command))
-            print(datetime.now(), tool, category, result["action"], result["totals"], flush=True)
-            if scheduled and result["action"] == "delete":
+            proc = subprocess.run(command, capture_output=True, text=True)
+            if proc.returncode != 0:
+                print(datetime.now(), tool, category, "error:", proc.stderr.strip()[:300], flush=True)
+                continue
+            result = json.loads(proc.stdout)
+            totals = result.get("totals", {})
+            gb = totals.get("bytes", 0) / (1024 ** 3)
+            print(
+                datetime.now(), tool, category, result.get("action"),
+                f"{gb:.2f} GiB", totals, flush=True,
+            )
+            if scheduled and result.get("action") == "delete":
                 STATE.mkdir(mode=0o700, parents=True, exist_ok=True)
                 stamp.write_text(today.isoformat())
+    return True
+
+
+def prune_repo_caches(scheduled: bool, today: date) -> None:
+    if not CODE_ROOT.is_dir():
+        return
+    now = time.time()
+    for name, folder_name, age_days, interval_days, preserve in REPO_CACHE_POLICIES:
+        stamp = STATE / name
+        if scheduled and stamp.exists():
+            try:
+                if not due(date.fromisoformat(stamp.read_text().strip()), today, interval_days):
+                    continue
+            except ValueError:
+                pass
+        if scheduled and busy():
+            print(datetime.now(), "Build in progress. Deferring repo cache cleanup.", flush=True)
+            return
+
+        cutoff = now - age_days * 86400
+        eligible = []
+        skipped = 0
+        for repo in sorted(CODE_ROOT.iterdir()):
+            cache_dir = repo / folder_name
+            if not cache_dir.is_dir():
+                continue
+            for child in sorted(cache_dir.iterdir()):
+                if child.name in preserve:
+                    skipped += 1
+                    continue
+                if newest_mtime(child) < cutoff:
+                    eligible.append(child)
+                else:
+                    skipped += 1
+
+        total_bytes = 0
+        deleted = 0
+        for target in eligible:
+            total_bytes += dir_size_bytes(target)
+            if scheduled:
+                try:
+                    if target.is_dir() and not target.is_symlink():
+                        shutil.rmtree(target)
+                    else:
+                        target.unlink()
+                    deleted += 1
+                except OSError as exc:
+                    print(datetime.now(), name, "failed to remove", target, exc, flush=True)
+
+        action = "delete" if scheduled else "dry-run"
+        gb = total_bytes / (1024 ** 3)
+        print(
+            datetime.now(), name, action, f"{gb:.2f} GiB",
+            {"eligibleCount": len(eligible), "deletedCount": deleted, "skippedCount": skipped},
+            flush=True,
+        )
+        if scheduled:
+            STATE.mkdir(mode=0o700, parents=True, exist_ok=True)
+            stamp.write_text(today.isoformat())
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--scheduled", action="store_true")
+    scheduled = parser.parse_args().scheduled
+    today = date.today()
+    if prune_mcp(scheduled, today):
+        prune_repo_caches(scheduled, today)
 
 
 if __name__ == "__main__":
