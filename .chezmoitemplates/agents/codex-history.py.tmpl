@@ -5,6 +5,26 @@ import tomllib
 
 source = sys.stdin.read()
 config = tomllib.loads(source)
+features = config.setdefault("features", {})
+if features.get("memories") is not False:
+    header = re.search(r"(?m)^[ \t]*\[features\][ \t]*(?:#.*)?$", source)
+    if header:
+        start = header.end()
+        key = "memories"
+    else:
+        # Use a dotted key before the first table, including on a fresh install.
+        start = 0
+        key = "features.memories"
+    if "memories" in features:
+        pattern = rf"(?m)^([ \t]*{re.escape(key)}[ \t]*=[ \t]*)true\b"
+        source = source[:start] + re.sub(pattern, r"\g<1>false", source[start:], count=1)
+    else:
+        setting = "\nmemories = false" if header else "features.memories = false\n"
+        source = source[:start] + setting + source[start:]
+    features["memories"] = False
+    if tomllib.loads(source) != config:
+        sys.exit("Cannot safely disable Codex memories. Check [features] in config.toml.")
+
 history = config.setdefault("history", {})
 if history.get("persistence") == "save-all" and "max_bytes" not in history:
     sys.stdout.write(source)
